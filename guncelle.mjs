@@ -29,7 +29,10 @@ for (const g of GUNLER) {
   );
 }
 const metaListe = new Set(fs.existsSync(yol("./meta-planli.json")) ? j(yol("./meta-planli.json")) : []);
-const items = [...eski.map((i) => ({ ...i, meta: true })), ...yeni.map((i) => ({ ...i, meta: metaListe.has(`${i.date} ${i.time}`) }))];
+// 29 Kas kararı: yalnızca 2. seri (Tahmin Et) paylaşılıyor, günde bir video. Diğerlerinin eski kayıtları git geçmişinde.
+const AKTIF = ["tahmin"];
+const items = [...eski.map((i) => ({ ...i, meta: true })), ...yeni.map((i) => ({ ...i, meta: metaListe.has(`${i.date} ${i.time}`) }))]
+  .filter((i) => AKTIF.includes(i.series));
 
 // küçük video sürümleri: yoksa veya kaynak daha yeniyse üret
 let uretilen = 0;
